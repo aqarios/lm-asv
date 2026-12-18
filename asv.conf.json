@@ -1,0 +1,18 @@
+{
+    "version": 1,
+    "project": "luna_model",
+    "project_url": "https://github.com/aqarios/luna-model",
+    "repo": "luna-model",
+    "repo_subdir": "py-lunamodel",
+    "branches": ["main"],
+    "dvcs": "git",
+    "environment_type": "uv",
+    "pythons": ["3.13"],
+    "matrix": {"req": {"memray": [""]}},
+    "build_command": [],
+    "install_command": ["/bin/sh {conf_dir}/install-release.sh {conf_dir}/luna-model {commit}"],
+    "benchmark_dir": "luna-model/py-lunamodel/benchmarks",
+    "env_dir": ".asv/env",
+    "results_dir": "results",
+    "html_dir": "html"
+}
