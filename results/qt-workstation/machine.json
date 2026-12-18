@@ -1,0 +1,9 @@
+{
+    "arch": "x86_64",
+    "cpu": "AMD Ryzen Threadripper 9960X 24-Cores",
+    "machine": "qt-workstation",
+    "num_cpu": "48",
+    "os": "Linux 7.0.0-48-generic",
+    "ram": "65399914496",
+    "version": 1
+}

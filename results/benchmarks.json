@@ -1,0 +1,1077 @@
+{
+    "bench_build.Build.time_add_loop": {
+        "code": "class Build:\n    def time_add_loop(self, _n: int) -> None:\n        \"\"\"Sum ``c_i * x_i`` with ``expr = expr + term``, which builds a new expression per term.\"\"\"\n        expr = self.coef[0] * self.x[0]\n        for c, v in zip(self.coef[1:], self.x[1:], strict=True):\n            expr = expr + c * v\n\n    def setup(self, n: int) -> None:\n        \"\"\"Create ``n`` binary variables and an objective over them.\"\"\"\n        self.model = lm.Model()\n        self.x = [self.model.add_variable(f\"x{i}\") for i in range(n)]\n        self.coef = list(range(1, n + 1))\n        self.expr = lm.quicksum(c * v for c, v in zip(self.coef, self.x, strict=True))",
+        "min_run_count": 2,
+        "name": "bench_build.Build.time_add_loop",
+        "number": 0,
+        "param_names": [
+            "n"
+        ],
+        "params": [
+            [
+                "1000",
+                "10000"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "type": "time",
+        "unit": "seconds",
+        "version": "7506ff24828713b9a45172c809bf3e925a44c85b0a39c92614453fd96b614c45",
+        "warmup_time": -1
+    },
+    "bench_build.Build.time_add_variable_loop": {
+        "code": "class Build:\n    def time_add_variable_loop(self, n: int) -> None:\n        \"\"\"Add ``n`` variables one by one.\"\"\"\n        model = lm.Model()\n        for i in range(n):\n            model.add_variable(f\"x{i}\")\n\n    def setup(self, n: int) -> None:\n        \"\"\"Create ``n`` binary variables and an objective over them.\"\"\"\n        self.model = lm.Model()\n        self.x = [self.model.add_variable(f\"x{i}\") for i in range(n)]\n        self.coef = list(range(1, n + 1))\n        self.expr = lm.quicksum(c * v for c, v in zip(self.coef, self.x, strict=True))",
+        "min_run_count": 2,
+        "name": "bench_build.Build.time_add_variable_loop",
+        "number": 0,
+        "param_names": [
+            "n"
+        ],
+        "params": [
+            [
+                "1000",
+                "10000"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "type": "time",
+        "unit": "seconds",
+        "version": "05f2c4124c9128eca7a0e681fe87a62d2492e707595fcd7216deed111af8c1e1",
+        "warmup_time": -1
+    },
+    "bench_build.Build.time_cubic_chain": {
+        "code": "class Build:\n    def time_cubic_chain(self, _n: int) -> None:\n        \"\"\"Sum ``x_i * x_{i+1} * x_{i+2}`` with ``quicksum``.\"\"\"\n        lm.quicksum(a * b * c for a, b, c in zip(self.x, self.x[1:], self.x[2:], strict=False))\n\n    def setup(self, n: int) -> None:\n        \"\"\"Create ``n`` binary variables and an objective over them.\"\"\"\n        self.model = lm.Model()\n        self.x = [self.model.add_variable(f\"x{i}\") for i in range(n)]\n        self.coef = list(range(1, n + 1))\n        self.expr = lm.quicksum(c * v for c, v in zip(self.coef, self.x, strict=True))",
+        "min_run_count": 2,
+        "name": "bench_build.Build.time_cubic_chain",
+        "number": 0,
+        "param_names": [
+            "n"
+        ],
+        "params": [
+            [
+                "1000",
+                "10000"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "type": "time",
+        "unit": "seconds",
+        "version": "379cb9963b0479c713f8c1feb180ca75f714fc2a9f9968fb715b6bde8db2f30f",
+        "warmup_time": -1
+    },
+    "bench_build.Build.time_iadd_loop": {
+        "code": "class Build:\n    def time_iadd_loop(self, _n: int) -> None:\n        \"\"\"Sum ``c_i * x_i`` with ``expr += term``.\"\"\"\n        expr = self.coef[0] * self.x[0]\n        for c, v in zip(self.coef[1:], self.x[1:], strict=True):\n            expr += c * v\n\n    def setup(self, n: int) -> None:\n        \"\"\"Create ``n`` binary variables and an objective over them.\"\"\"\n        self.model = lm.Model()\n        self.x = [self.model.add_variable(f\"x{i}\") for i in range(n)]\n        self.coef = list(range(1, n + 1))\n        self.expr = lm.quicksum(c * v for c, v in zip(self.coef, self.x, strict=True))",
+        "min_run_count": 2,
+        "name": "bench_build.Build.time_iadd_loop",
+        "number": 0,
+        "param_names": [
+            "n"
+        ],
+        "params": [
+            [
+                "1000",
+                "10000"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "type": "time",
+        "unit": "seconds",
+        "version": "d514acfa799133039d68c6583acee486cac3e79b4e7cd463b365c43438e7977a",
+        "warmup_time": -1
+    },
+    "bench_build.Build.time_quadratic_chain": {
+        "code": "class Build:\n    def time_quadratic_chain(self, _n: int) -> None:\n        \"\"\"Sum ``x_i * x_{i+1}`` with ``expr += term``.\"\"\"\n        expr = self.x[0] * self.x[1]\n        for a, b in pairwise(self.x[1:]):\n            expr += a * b\n\n    def setup(self, n: int) -> None:\n        \"\"\"Create ``n`` binary variables and an objective over them.\"\"\"\n        self.model = lm.Model()\n        self.x = [self.model.add_variable(f\"x{i}\") for i in range(n)]\n        self.coef = list(range(1, n + 1))\n        self.expr = lm.quicksum(c * v for c, v in zip(self.coef, self.x, strict=True))",
+        "min_run_count": 2,
+        "name": "bench_build.Build.time_quadratic_chain",
+        "number": 0,
+        "param_names": [
+            "n"
+        ],
+        "params": [
+            [
+                "1000",
+                "10000"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "type": "time",
+        "unit": "seconds",
+        "version": "46994c0d8be32bb7ec8a9546767a9b881fc871e5d1401c98aa37121e38cbb6ae",
+        "warmup_time": -1
+    },
+    "bench_build.Build.time_quicksum": {
+        "code": "class Build:\n    def time_quicksum(self, _n: int) -> None:\n        \"\"\"Sum ``c_i * x_i`` with ``quicksum``.\"\"\"\n        lm.quicksum(c * v for c, v in zip(self.coef, self.x, strict=True))\n\n    def setup(self, n: int) -> None:\n        \"\"\"Create ``n`` binary variables and an objective over them.\"\"\"\n        self.model = lm.Model()\n        self.x = [self.model.add_variable(f\"x{i}\") for i in range(n)]\n        self.coef = list(range(1, n + 1))\n        self.expr = lm.quicksum(c * v for c, v in zip(self.coef, self.x, strict=True))",
+        "min_run_count": 2,
+        "name": "bench_build.Build.time_quicksum",
+        "number": 0,
+        "param_names": [
+            "n"
+        ],
+        "params": [
+            [
+                "1000",
+                "10000"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "type": "time",
+        "unit": "seconds",
+        "version": "348c46197a54c66a08d253bce22d3cedd5bc7afe13e45c935053744c8dbc1653",
+        "warmup_time": -1
+    },
+    "bench_build.Build.time_set_objective": {
+        "code": "class Build:\n    def time_set_objective(self, _n: int) -> None:\n        \"\"\"Set a prepared objective.\"\"\"\n        self.model.set_objective(self.expr)\n\n    def setup(self, n: int) -> None:\n        \"\"\"Create ``n`` binary variables and an objective over them.\"\"\"\n        self.model = lm.Model()\n        self.x = [self.model.add_variable(f\"x{i}\") for i in range(n)]\n        self.coef = list(range(1, n + 1))\n        self.expr = lm.quicksum(c * v for c, v in zip(self.coef, self.x, strict=True))",
+        "min_run_count": 2,
+        "name": "bench_build.Build.time_set_objective",
+        "number": 0,
+        "param_names": [
+            "n"
+        ],
+        "params": [
+            [
+                "1000",
+                "10000"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "type": "time",
+        "unit": "seconds",
+        "version": "1303bac7ffa4deb212ce70df7ef60f841a054df5813aa471033f7a5a4b3250bd",
+        "warmup_time": -1
+    },
+    "bench_build.BuildInPlace.time_add_constraint_loop": {
+        "code": "class BuildInPlace:\n    def time_add_constraint_loop(self, _n: int) -> None:\n        \"\"\"Add ``x_i <= 1`` one by one with ``add_constraint``.\"\"\"\n        for v in self.x:\n            self.model.add_constraint(v <= 1)\n\n    def setup(self, n: int) -> None:\n        \"\"\"Create a model with ``n`` binary variables.\"\"\"\n        self.model = lm.Model()\n        self.x = [self.model.add_variable(f\"x{i}\") for i in range(n)]",
+        "min_run_count": 2,
+        "name": "bench_build.BuildInPlace.time_add_constraint_loop",
+        "number": 1,
+        "param_names": [
+            "n"
+        ],
+        "params": [
+            [
+                "1000",
+                "10000"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "timeout": 300,
+        "type": "time",
+        "unit": "seconds",
+        "version": "65ee81986f485cb690ee81bc7ab8971a4d9dfad4e5761729251e3798a4d15251",
+        "warmup_time": -1
+    },
+    "bench_build.BuildInPlace.time_constraints_iadd": {
+        "code": "class BuildInPlace:\n    def time_constraints_iadd(self, _n: int) -> None:\n        \"\"\"Add ``x_i <= 1`` one by one with ``model.constraints +=``.\"\"\"\n        for v in self.x:\n            self.model.constraints += v <= 1\n\n    def setup(self, n: int) -> None:\n        \"\"\"Create a model with ``n`` binary variables.\"\"\"\n        self.model = lm.Model()\n        self.x = [self.model.add_variable(f\"x{i}\") for i in range(n)]",
+        "min_run_count": 2,
+        "name": "bench_build.BuildInPlace.time_constraints_iadd",
+        "number": 1,
+        "param_names": [
+            "n"
+        ],
+        "params": [
+            [
+                "1000",
+                "10000"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "timeout": 300,
+        "type": "time",
+        "unit": "seconds",
+        "version": "d81448e0466e96f550d0d74a7c37d516f2550c74a02679a2c77b6b51a2401012",
+        "warmup_time": -1
+    },
+    "bench_build.BuildInPlace.time_objective_iadd": {
+        "code": "class BuildInPlace:\n    def time_objective_iadd(self, _n: int) -> None:\n        \"\"\"Add one variable at a time with ``model.objective += x_i``.\"\"\"\n        for v in self.x:\n            self.model.objective += v\n\n    def setup(self, n: int) -> None:\n        \"\"\"Create a model with ``n`` binary variables.\"\"\"\n        self.model = lm.Model()\n        self.x = [self.model.add_variable(f\"x{i}\") for i in range(n)]",
+        "min_run_count": 2,
+        "name": "bench_build.BuildInPlace.time_objective_iadd",
+        "number": 1,
+        "param_names": [
+            "n"
+        ],
+        "params": [
+            [
+                "1000",
+                "10000"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "timeout": 300,
+        "type": "time",
+        "unit": "seconds",
+        "version": "e548c2987faa3310eddf412ce097fcbc2a6a1726f238c24d51214c3d5bdf3877",
+        "warmup_time": -1
+    },
+    "bench_build.Labs.time_build": {
+        "code": "class Labs:\n    def time_build(self, n: int) -> None:\n        \"\"\"Build the model for a sequence of length ``n``.\"\"\"\n        labs(n)",
+        "min_run_count": 2,
+        "name": "bench_build.Labs.time_build",
+        "number": 0,
+        "param_names": [
+            "n"
+        ],
+        "params": [
+            [
+                "128",
+                "256",
+                "512"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "timeout": 600,
+        "type": "time",
+        "unit": "seconds",
+        "version": "0c86c40388439e86af24a02dc03b9d751585f49e4adc2790cae81e52becb2b6d",
+        "warmup_time": -1
+    },
+    "bench_build.Numpy.time_add_variables": {
+        "code": "class Numpy:\n    def time_add_variables(self, n: int) -> None:\n        \"\"\"Add ``n`` variables in one call.\"\"\"\n        lm.Model().add_variables(\"x\", n)\n\n    def setup(self, n: int) -> None:\n        \"\"\"Create an array of ``n`` binary variables and a coefficient vector.\"\"\"\n        require(\"luna_model.Model.add_variables\")\n        self.x = lm.Model().add_variables(\"x\", n)\n        self.c = np.random.default_rng(0).integers(1, 100, n).astype(float)",
+        "min_run_count": 2,
+        "name": "bench_build.Numpy.time_add_variables",
+        "number": 0,
+        "param_names": [
+            "n"
+        ],
+        "params": [
+            [
+                "1000",
+                "10000"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "type": "time",
+        "unit": "seconds",
+        "version": "ca0957d7e48e866fe3185bc93610a7a4dec79a1cea5b68344459928a518c451e",
+        "warmup_time": -1
+    },
+    "bench_build.Numpy.time_compare": {
+        "code": "class Numpy:\n    def time_compare(self, _n: int) -> None:\n        \"\"\"Elementwise constraints ``x <= 1``.\"\"\"\n        self.x <= 1  # noqa: B015\n\n    def setup(self, n: int) -> None:\n        \"\"\"Create an array of ``n`` binary variables and a coefficient vector.\"\"\"\n        require(\"luna_model.Model.add_variables\")\n        self.x = lm.Model().add_variables(\"x\", n)\n        self.c = np.random.default_rng(0).integers(1, 100, n).astype(float)",
+        "min_run_count": 2,
+        "name": "bench_build.Numpy.time_compare",
+        "number": 0,
+        "param_names": [
+            "n"
+        ],
+        "params": [
+            [
+                "1000",
+                "10000"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "type": "time",
+        "unit": "seconds",
+        "version": "e6cf0caa961e210100d2989df3b6624707c244b4d2ea21b25f46fa4296dcafdb",
+        "warmup_time": -1
+    },
+    "bench_build.Numpy.time_dot": {
+        "code": "class Numpy:\n    def time_dot(self, _n: int) -> None:\n        \"\"\"Linear expression ``c @ x``.\"\"\"\n        self.c @ self.x\n\n    def setup(self, n: int) -> None:\n        \"\"\"Create an array of ``n`` binary variables and a coefficient vector.\"\"\"\n        require(\"luna_model.Model.add_variables\")\n        self.x = lm.Model().add_variables(\"x\", n)\n        self.c = np.random.default_rng(0).integers(1, 100, n).astype(float)",
+        "min_run_count": 2,
+        "name": "bench_build.Numpy.time_dot",
+        "number": 0,
+        "param_names": [
+            "n"
+        ],
+        "params": [
+            [
+                "1000",
+                "10000"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "type": "time",
+        "unit": "seconds",
+        "version": "6153a34faef32c67bc7f4142cf6a543b3dd1f3593919bf09f55494fe7707ab74",
+        "warmup_time": -1
+    },
+    "bench_build.Numpy.time_elementwise": {
+        "code": "class Numpy:\n    def time_elementwise(self, _n: int) -> None:\n        \"\"\"Elementwise ``2 * x + 1``.\"\"\"\n        2 * self.x + 1\n\n    def setup(self, n: int) -> None:\n        \"\"\"Create an array of ``n`` binary variables and a coefficient vector.\"\"\"\n        require(\"luna_model.Model.add_variables\")\n        self.x = lm.Model().add_variables(\"x\", n)\n        self.c = np.random.default_rng(0).integers(1, 100, n).astype(float)",
+        "min_run_count": 2,
+        "name": "bench_build.Numpy.time_elementwise",
+        "number": 0,
+        "param_names": [
+            "n"
+        ],
+        "params": [
+            [
+                "1000",
+                "10000"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "type": "time",
+        "unit": "seconds",
+        "version": "d24897fa8c86f4281c4ae6851d16af54c8b3d02aba0ea33a144db195f5941daa",
+        "warmup_time": -1
+    },
+    "bench_build.Numpy.time_sum": {
+        "code": "class Numpy:\n    def time_sum(self, _n: int) -> None:\n        \"\"\"``x.sum()``.\"\"\"\n        self.x.sum()\n\n    def setup(self, n: int) -> None:\n        \"\"\"Create an array of ``n`` binary variables and a coefficient vector.\"\"\"\n        require(\"luna_model.Model.add_variables\")\n        self.x = lm.Model().add_variables(\"x\", n)\n        self.c = np.random.default_rng(0).integers(1, 100, n).astype(float)",
+        "min_run_count": 2,
+        "name": "bench_build.Numpy.time_sum",
+        "number": 0,
+        "param_names": [
+            "n"
+        ],
+        "params": [
+            [
+                "1000",
+                "10000"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "type": "time",
+        "unit": "seconds",
+        "version": "fc7eb63dd78d7d2a748b5297448248f30911529fb53b15f9fb3d9f83118b5199",
+        "warmup_time": -1
+    },
+    "bench_build.NumpyDense.time_matvec_compare": {
+        "code": "class NumpyDense:\n    def time_matvec_compare(self, _k: int) -> None:\n        \"\"\"Constraint array ``A @ x <= b``.\"\"\"\n        self.a @ self.x <= self.b  # noqa: B015\n\n    def setup(self, k: int) -> None:\n        \"\"\"Create ``k`` binary variables, a dense ``k x k`` matrix and a ``k / 10 x k`` system.\"\"\"\n        require(\"luna_model.Model.add_variables\")\n        rng = np.random.default_rng(0)\n        self.x = lm.Model().add_variables(\"x\", k)\n        self.q = rng.random((k, k))\n        self.a = rng.random((k // 10, k))\n        self.b = rng.random(k // 10) * k",
+        "min_run_count": 2,
+        "name": "bench_build.NumpyDense.time_matvec_compare",
+        "number": 0,
+        "param_names": [
+            "k"
+        ],
+        "params": [
+            [
+                "100",
+                "300",
+                "1000"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "timeout": 300,
+        "type": "time",
+        "unit": "seconds",
+        "version": "cf12374986f486259f944e2c4debf7ecced003faef9f93a1849bf942354e5b95",
+        "warmup_time": -1
+    },
+    "bench_build.NumpyDense.time_quadratic_form": {
+        "code": "class NumpyDense:\n    def time_quadratic_form(self, _k: int) -> None:\n        \"\"\"Quadratic form ``x @ Q @ x``.\"\"\"\n        self.x @ self.q @ self.x\n\n    def setup(self, k: int) -> None:\n        \"\"\"Create ``k`` binary variables, a dense ``k x k`` matrix and a ``k / 10 x k`` system.\"\"\"\n        require(\"luna_model.Model.add_variables\")\n        rng = np.random.default_rng(0)\n        self.x = lm.Model().add_variables(\"x\", k)\n        self.q = rng.random((k, k))\n        self.a = rng.random((k // 10, k))\n        self.b = rng.random(k // 10) * k",
+        "min_run_count": 2,
+        "name": "bench_build.NumpyDense.time_quadratic_form",
+        "number": 0,
+        "param_names": [
+            "k"
+        ],
+        "params": [
+            [
+                "100",
+                "300",
+                "1000"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "timeout": 300,
+        "type": "time",
+        "unit": "seconds",
+        "version": "00303b7c7468cf32abe651aa3e7e79645d835922b1941cf2525f7d0ddc585ae5",
+        "warmup_time": -1
+    },
+    "bench_build.NumpyInPlace.time_add_constraints": {
+        "code": "class NumpyInPlace:\n    def time_add_constraints(self, _n: int) -> None:\n        \"\"\"Add ``x <= 1`` as one array.\"\"\"\n        self.model.add_constraints(self.x <= 1)\n\n    def setup(self, n: int) -> None:\n        \"\"\"Create a vector ``x`` of ``n`` and a matrix ``y`` of ``n / 10 x 10`` binary variables.\"\"\"\n        require(\"luna_model.Model.add_variables\")\n        self.model = lm.Model()\n        self.x = self.model.add_variables(\"x\", n)\n        self.y = self.model.add_variables(\"y\", (n // 10, 10))",
+        "min_run_count": 2,
+        "name": "bench_build.NumpyInPlace.time_add_constraints",
+        "number": 1,
+        "param_names": [
+            "n"
+        ],
+        "params": [
+            [
+                "1000",
+                "10000"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "type": "time",
+        "unit": "seconds",
+        "version": "7bb314737cefae31deec4de9f247377ae3391982b650bc5ad8cf71f13994645e",
+        "warmup_time": -1
+    },
+    "bench_build.NumpyInPlace.time_add_constraints_one_hot": {
+        "code": "class NumpyInPlace:\n    def time_add_constraints_one_hot(self, _n: int) -> None:\n        \"\"\"Add one-hot rows ``y.sum(axis=1) == 1``.\"\"\"\n        self.model.add_constraints(self.y.sum(axis=1) == 1)\n\n    def setup(self, n: int) -> None:\n        \"\"\"Create a vector ``x`` of ``n`` and a matrix ``y`` of ``n / 10 x 10`` binary variables.\"\"\"\n        require(\"luna_model.Model.add_variables\")\n        self.model = lm.Model()\n        self.x = self.model.add_variables(\"x\", n)\n        self.y = self.model.add_variables(\"y\", (n // 10, 10))",
+        "min_run_count": 2,
+        "name": "bench_build.NumpyInPlace.time_add_constraints_one_hot",
+        "number": 1,
+        "param_names": [
+            "n"
+        ],
+        "params": [
+            [
+                "1000",
+                "10000"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "type": "time",
+        "unit": "seconds",
+        "version": "5981f17796e35193da1480f8f2196cbf1457ae59313f2167b5c33ba408e31b48",
+        "warmup_time": -1
+    },
+    "bench_expression.Expressions.time_derivative": {
+        "code": "class Expressions:\n    def time_derivative(self, n: int) -> None:\n        \"\"\"Differentiate with respect to the middle variable.\"\"\"\n        self.expr.derivative(self.x[n // 2])\n\n    def setup(self, n: int) -> None:\n        \"\"\"Create ``sum(c_i * x_i) + sum(x_i * x_{i+1})``.\"\"\"\n        self.model = lm.Model()\n        self.x = [self.model.add_variable(f\"x{i}\") for i in range(n)]\n        linear = lm.quicksum((i % 100 + 1) * v for i, v in enumerate(self.x))\n        self.expr = linear + lm.quicksum(a * b for a, b in pairwise(self.x))\n\ndef setup(*params: object) -> None:\n    for param in params:\n        if isinstance(param, str) and param in (skip or []):\n            msg = f\"the benchmark does not apply to {param}\"\n            raise NotImplementedError(msg)\n    for path in paths:\n        require(path)",
+        "min_run_count": 2,
+        "name": "bench_expression.Expressions.time_derivative",
+        "number": 0,
+        "param_names": [
+            "n"
+        ],
+        "params": [
+            [
+                "1000",
+                "10000"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "type": "time",
+        "unit": "seconds",
+        "version": "be6990bd8665d451f0366cc1009dfe79015280cc7f6b4856b367fed356e13234",
+        "warmup_time": -1
+    },
+    "bench_expression.Expressions.time_filter": {
+        "code": "class Expressions:\n    def time_filter(self, _n: int) -> None:\n        \"\"\"Keep the terms with a coefficient above 50.\"\"\"\n        self.expr.filter(lambda _term, coef: coef > 50)  # noqa: PLR2004\n\n    def setup(self, n: int) -> None:\n        \"\"\"Create ``sum(c_i * x_i) + sum(x_i * x_{i+1})``.\"\"\"\n        self.model = lm.Model()\n        self.x = [self.model.add_variable(f\"x{i}\") for i in range(n)]\n        linear = lm.quicksum((i % 100 + 1) * v for i, v in enumerate(self.x))\n        self.expr = linear + lm.quicksum(a * b for a, b in pairwise(self.x))\n\ndef setup(*params: object) -> None:\n    for param in params:\n        if isinstance(param, str) and param in (skip or []):\n            msg = f\"the benchmark does not apply to {param}\"\n            raise NotImplementedError(msg)\n    for path in paths:\n        require(path)",
+        "min_run_count": 2,
+        "name": "bench_expression.Expressions.time_filter",
+        "number": 0,
+        "param_names": [
+            "n"
+        ],
+        "params": [
+            [
+                "1000",
+                "10000"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "type": "time",
+        "unit": "seconds",
+        "version": "a44acad8a5ebc99905d462b917611d8c39e767c904f42ea536a8046320b0c30b",
+        "warmup_time": -1
+    },
+    "bench_expression.Expressions.time_substitute": {
+        "code": "class Expressions:\n    def time_substitute(self, _n: int) -> None:\n        \"\"\"Replace one variable with ``1 - x_1``.\"\"\"\n        self.expr.substitute(self.x[0], 1 - self.x[1])\n\n    def setup(self, n: int) -> None:\n        \"\"\"Create ``sum(c_i * x_i) + sum(x_i * x_{i+1})``.\"\"\"\n        self.model = lm.Model()\n        self.x = [self.model.add_variable(f\"x{i}\") for i in range(n)]\n        linear = lm.quicksum((i % 100 + 1) * v for i, v in enumerate(self.x))\n        self.expr = linear + lm.quicksum(a * b for a, b in pairwise(self.x))",
+        "min_run_count": 2,
+        "name": "bench_expression.Expressions.time_substitute",
+        "number": 0,
+        "param_names": [
+            "n"
+        ],
+        "params": [
+            [
+                "1000",
+                "10000"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "type": "time",
+        "unit": "seconds",
+        "version": "e0c583a4a8ae3bed2b92bc6e24fb37018ad008485ec99b25272c0be5e0c15337",
+        "warmup_time": -1
+    },
+    "bench_expression.SubstituteMany.time_substitute_many": {
+        "code": "class SubstituteMany:\n    def time_substitute_many(self, _n: int) -> None:\n        \"\"\"Replace every even variable with ``1 - x_{i+1}``.\"\"\"\n        self.model.substitute_many(self.substitutions)\n\n    def setup(self, n: int) -> None:\n        \"\"\"Create a model with a chain objective and ``n / 2`` constraints, and the substitutions.\"\"\"\n        require(\"luna_model.Model.substitute_many\")\n        self.model = lm.Model()\n        x = [self.model.add_variable(f\"x{i}\") for i in range(n)]\n        self.model.set_objective(lm.quicksum(x) + lm.quicksum(a * b for a, b in pairwise(x)))\n        for a, b in zip(x[::2], x[1::2], strict=True):\n            self.model.add_constraint(a + b <= 1)\n        self.substitutions = {x[i]: 1 - x[i + 1] for i in range(0, n, 2)}",
+        "min_run_count": 2,
+        "name": "bench_expression.SubstituteMany.time_substitute_many",
+        "number": 1,
+        "param_names": [
+            "n"
+        ],
+        "params": [
+            [
+                "1000",
+                "10000"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "type": "time",
+        "unit": "seconds",
+        "version": "bfe24cf3db831efdf34de351bc69ac378e1afab0b940d7ba33e4b36b2b3c6821",
+        "warmup_time": -1
+    },
+    "bench_hash.Hash.time_model": {
+        "code": "class Hash:\n    def time_model(self, _cache: dict, _model: str, _size: str) -> None:\n        \"\"\"Hash the model.\"\"\"\n        hash(self.model)\n\n    def setup(self, cache: dict, model: str, size: str) -> None:\n        \"\"\"Load the model.\"\"\"\n        self.model = lm.Model.deserialize(cache[model, size])\n\ndef model_cache() -> dict[tuple[str, str], bytes]:\n    \"\"\"Build every fixture model once per release, as serialized bytes.\n\n    Classes use it as ``setup_cache = staticmethod(model_cache)``. asv keys the cache by this\n    function's module and line, so all suites share one build. ``setup`` then calls\n    ``Model.deserialize``, which gives each sample a fresh model in milliseconds.\n    \"\"\"\n    return {(name, size): build(name, size).serialize() for name in ALL_MODELS for size in SIZES}",
+        "min_run_count": 2,
+        "name": "bench_hash.Hash.time_model",
+        "number": 0,
+        "param_names": [
+            "model",
+            "size"
+        ],
+        "params": [
+            [
+                "'knapsack'",
+                "'set_cover'",
+                "'graph_coloring'",
+                "'portfolio'",
+                "'qap'",
+                "'labs'",
+                "'sat3'"
+            ],
+            [
+                "'small'",
+                "'large'"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "_models:90",
+        "setup_cache_timeout": 120,
+        "type": "time",
+        "unit": "seconds",
+        "version": "bbd4aa978174002b4af41d4a710fe2188c2915c967ab12559e38f988be632e11",
+        "warmup_time": -1
+    },
+    "bench_memory.PeakHeap.track_build": {
+        "code": "class PeakHeap:\n    def track_build(self, _cache: dict, model: str) -> int:\n        \"\"\"Build the model with the Python API.\"\"\"\n        return _peak_heap(lambda: build(model, \"large\"))\n\n    def setup(self, cache: dict, model: str) -> None:\n        \"\"\"Skip without memray; load the model.\"\"\"\n        require(\"memray\")\n        self.data = cache[model, \"large\"]\n        self.model = lm.Model.deserialize(self.data)\n\ndef model_cache() -> dict[tuple[str, str], bytes]:\n    \"\"\"Build every fixture model once per release, as serialized bytes.\n\n    Classes use it as ``setup_cache = staticmethod(model_cache)``. asv keys the cache by this\n    function's module and line, so all suites share one build. ``setup`` then calls\n    ``Model.deserialize``, which gives each sample a fresh model in milliseconds.\n    \"\"\"\n    return {(name, size): build(name, size).serialize() for name in ALL_MODELS for size in SIZES}",
+        "name": "bench_memory.PeakHeap.track_build",
+        "param_names": [
+            "model"
+        ],
+        "params": [
+            [
+                "'graph_coloring'",
+                "'portfolio'",
+                "'labs'"
+            ]
+        ],
+        "setup_cache_key": "_models:90",
+        "setup_cache_timeout": 120,
+        "timeout": 600,
+        "type": "track",
+        "unit": "bytes",
+        "version": "66e18612aca577fd6c358409da106eb9cfa900938cde54453bc4e2757b0b570c"
+    },
+    "bench_memory.PeakHeap.track_deserialize": {
+        "code": "class PeakHeap:\n    def track_deserialize(self, _cache: dict, _model: str) -> int:\n        \"\"\"Load the model from bytes.\"\"\"\n        return _peak_heap(lambda: lm.Model.deserialize(self.data))\n\n    def setup(self, cache: dict, model: str) -> None:\n        \"\"\"Skip without memray; load the model.\"\"\"\n        require(\"memray\")\n        self.data = cache[model, \"large\"]\n        self.model = lm.Model.deserialize(self.data)\n\ndef model_cache() -> dict[tuple[str, str], bytes]:\n    \"\"\"Build every fixture model once per release, as serialized bytes.\n\n    Classes use it as ``setup_cache = staticmethod(model_cache)``. asv keys the cache by this\n    function's module and line, so all suites share one build. ``setup`` then calls\n    ``Model.deserialize``, which gives each sample a fresh model in milliseconds.\n    \"\"\"\n    return {(name, size): build(name, size).serialize() for name in ALL_MODELS for size in SIZES}",
+        "name": "bench_memory.PeakHeap.track_deserialize",
+        "param_names": [
+            "model"
+        ],
+        "params": [
+            [
+                "'graph_coloring'",
+                "'portfolio'",
+                "'labs'"
+            ]
+        ],
+        "setup_cache_key": "_models:90",
+        "setup_cache_timeout": 120,
+        "timeout": 600,
+        "type": "track",
+        "unit": "bytes",
+        "version": "c6e8c29868777b05101189431a0822a2db5ee019797eaa59f3b12df1c465b666"
+    },
+    "bench_memory.PeakHeap.track_evaluate": {
+        "code": "class PeakHeap:\n    def track_evaluate(self, _cache: dict, _model: str) -> int:\n        \"\"\"Evaluate 100 random samples.\"\"\"\n        solution = lm.Solution.from_random(100, seed=0, model=self.model)\n        return _peak_heap(lambda: self.model.evaluate(solution))\n\n    def setup(self, cache: dict, model: str) -> None:\n        \"\"\"Skip without memray; load the model.\"\"\"\n        require(\"memray\")\n        self.data = cache[model, \"large\"]\n        self.model = lm.Model.deserialize(self.data)\n\ndef model_cache() -> dict[tuple[str, str], bytes]:\n    \"\"\"Build every fixture model once per release, as serialized bytes.\n\n    Classes use it as ``setup_cache = staticmethod(model_cache)``. asv keys the cache by this\n    function's module and line, so all suites share one build. ``setup`` then calls\n    ``Model.deserialize``, which gives each sample a fresh model in milliseconds.\n    \"\"\"\n    return {(name, size): build(name, size).serialize() for name in ALL_MODELS for size in SIZES}",
+        "name": "bench_memory.PeakHeap.track_evaluate",
+        "param_names": [
+            "model"
+        ],
+        "params": [
+            [
+                "'graph_coloring'",
+                "'portfolio'",
+                "'labs'"
+            ]
+        ],
+        "setup_cache_key": "_models:90",
+        "setup_cache_timeout": 120,
+        "timeout": 600,
+        "type": "track",
+        "unit": "bytes",
+        "version": "670a94d12a305c0f8648899a2d9033fea9d87097af6c2a9837efe3e8b2823609"
+    },
+    "bench_memory.PeakHeap.track_full_pipeline": {
+        "code": "class PeakHeap:\n    def track_full_pipeline(self, _cache: dict, _model: str) -> int:\n        \"\"\"Transform to an unconstrained binary minimization.\"\"\"\n        passes = unconstrained_binary_passes(self.model)\n        return _peak_heap(lambda: run_passes(self.model, passes))\n\n    def setup(self, cache: dict, model: str) -> None:\n        \"\"\"Skip without memray; load the model.\"\"\"\n        require(\"memray\")\n        self.data = cache[model, \"large\"]\n        self.model = lm.Model.deserialize(self.data)\n\ndef setup(*params: object) -> None:\n    for param in params:\n        if isinstance(param, str) and param in (skip or []):\n            msg = f\"the benchmark does not apply to {param}\"\n            raise NotImplementedError(msg)\n    for path in paths:\n        require(path)\n\ndef model_cache() -> dict[tuple[str, str], bytes]:\n    \"\"\"Build every fixture model once per release, as serialized bytes.\n\n    Classes use it as ``setup_cache = staticmethod(model_cache)``. asv keys the cache by this\n    function's module and line, so all suites share one build. ``setup`` then calls\n    ``Model.deserialize``, which gives each sample a fresh model in milliseconds.\n    \"\"\"\n    return {(name, size): build(name, size).serialize() for name in ALL_MODELS for size in SIZES}",
+        "name": "bench_memory.PeakHeap.track_full_pipeline",
+        "param_names": [
+            "model"
+        ],
+        "params": [
+            [
+                "'graph_coloring'",
+                "'portfolio'",
+                "'labs'"
+            ]
+        ],
+        "setup_cache_key": "_models:90",
+        "setup_cache_timeout": 120,
+        "timeout": 600,
+        "type": "track",
+        "unit": "bytes",
+        "version": "63e0beeb1976e4790f0d33041401e76b85fef4891c9cc6b79219f216dfa0c1df"
+    },
+    "bench_memory.PeakHeap.track_lp_decode": {
+        "code": "class PeakHeap:\n    def track_lp_decode(self, _cache: dict, _model: str) -> int:\n        \"\"\"Parse the model from LP text.\"\"\"\n        lp = require(\"luna_model.translator.LpTranslator\")\n        text = lp.from_lm(self.model)\n        return _peak_heap(lambda: lp.to_lm(text))\n\n    def setup(self, cache: dict, model: str) -> None:\n        \"\"\"Skip without memray; load the model.\"\"\"\n        require(\"memray\")\n        self.data = cache[model, \"large\"]\n        self.model = lm.Model.deserialize(self.data)\n\ndef setup(*params: object) -> None:\n    for param in params:\n        if isinstance(param, str) and param in (skip or []):\n            msg = f\"the benchmark does not apply to {param}\"\n            raise NotImplementedError(msg)\n    for path in paths:\n        require(path)\n\ndef model_cache() -> dict[tuple[str, str], bytes]:\n    \"\"\"Build every fixture model once per release, as serialized bytes.\n\n    Classes use it as ``setup_cache = staticmethod(model_cache)``. asv keys the cache by this\n    function's module and line, so all suites share one build. ``setup`` then calls\n    ``Model.deserialize``, which gives each sample a fresh model in milliseconds.\n    \"\"\"\n    return {(name, size): build(name, size).serialize() for name in ALL_MODELS for size in SIZES}",
+        "name": "bench_memory.PeakHeap.track_lp_decode",
+        "param_names": [
+            "model"
+        ],
+        "params": [
+            [
+                "'graph_coloring'",
+                "'portfolio'",
+                "'labs'"
+            ]
+        ],
+        "setup_cache_key": "_models:90",
+        "setup_cache_timeout": 120,
+        "timeout": 600,
+        "type": "track",
+        "unit": "bytes",
+        "version": "1e92d3d41dfc102e2a2e6b06fbc82781a1270e5460364d5453745b96475900d5"
+    },
+    "bench_serialize.Models.time_deserialize": {
+        "code": "class Models:\n    def time_deserialize(self, _cache: dict, _model: str, _size: str) -> None:\n        \"\"\"Bytes to model.\"\"\"\n        lm.Model.deserialize(self.data)\n\n    def setup(self, cache: dict, model: str, size: str) -> None:\n        \"\"\"Load the model and keep its bytes.\"\"\"\n        self.data = cache[model, size]\n        self.model = lm.Model.deserialize(self.data)\n\ndef model_cache() -> dict[tuple[str, str], bytes]:\n    \"\"\"Build every fixture model once per release, as serialized bytes.\n\n    Classes use it as ``setup_cache = staticmethod(model_cache)``. asv keys the cache by this\n    function's module and line, so all suites share one build. ``setup`` then calls\n    ``Model.deserialize``, which gives each sample a fresh model in milliseconds.\n    \"\"\"\n    return {(name, size): build(name, size).serialize() for name in ALL_MODELS for size in SIZES}",
+        "min_run_count": 2,
+        "name": "bench_serialize.Models.time_deserialize",
+        "number": 0,
+        "param_names": [
+            "model",
+            "size"
+        ],
+        "params": [
+            [
+                "'knapsack'",
+                "'set_cover'",
+                "'graph_coloring'",
+                "'portfolio'",
+                "'qap'",
+                "'labs'",
+                "'sat3'"
+            ],
+            [
+                "'small'",
+                "'large'"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "_models:90",
+        "setup_cache_timeout": 120,
+        "type": "time",
+        "unit": "seconds",
+        "version": "2505ad18c57811e12164796fe177f4de01e8f6ed39191cf0f8afd3c05885e954",
+        "warmup_time": -1
+    },
+    "bench_serialize.Models.time_serialize": {
+        "code": "class Models:\n    def time_serialize(self, _cache: dict, _model: str, _size: str) -> None:\n        \"\"\"Model to bytes.\"\"\"\n        self.model.serialize()\n\n    def setup(self, cache: dict, model: str, size: str) -> None:\n        \"\"\"Load the model and keep its bytes.\"\"\"\n        self.data = cache[model, size]\n        self.model = lm.Model.deserialize(self.data)\n\ndef model_cache() -> dict[tuple[str, str], bytes]:\n    \"\"\"Build every fixture model once per release, as serialized bytes.\n\n    Classes use it as ``setup_cache = staticmethod(model_cache)``. asv keys the cache by this\n    function's module and line, so all suites share one build. ``setup`` then calls\n    ``Model.deserialize``, which gives each sample a fresh model in milliseconds.\n    \"\"\"\n    return {(name, size): build(name, size).serialize() for name in ALL_MODELS for size in SIZES}",
+        "min_run_count": 2,
+        "name": "bench_serialize.Models.time_serialize",
+        "number": 0,
+        "param_names": [
+            "model",
+            "size"
+        ],
+        "params": [
+            [
+                "'knapsack'",
+                "'set_cover'",
+                "'graph_coloring'",
+                "'portfolio'",
+                "'qap'",
+                "'labs'",
+                "'sat3'"
+            ],
+            [
+                "'small'",
+                "'large'"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "_models:90",
+        "setup_cache_timeout": 120,
+        "type": "time",
+        "unit": "seconds",
+        "version": "e81d7ad2e42397a7ffebb2e38cfb18784ff3771e5e1111bb27f5b90c3c056d37",
+        "warmup_time": -1
+    },
+    "bench_serialize.Parts.time_deserialize": {
+        "code": "class Parts:\n    def time_deserialize(self, _cache: dict, _part: str, _model: str) -> None:\n        \"\"\"Bytes to part.\"\"\"\n        self.decode(*self.args)\n\n    def setup(self, cache: dict, part: str, model: str) -> None:\n        \"\"\"Get the part and encode it once for the decode benchmark.\"\"\"\n        get, decoder, with_env = _PARTS[part]\n        self.decode = require(decoder)\n        loaded = lm.Model.deserialize(cache[model, \"large\"])\n        self.obj = get(loaded)\n        data = self.obj.serialize()\n        self.args = (data, loaded.environment) if with_env else (data,)\n\ndef model_cache() -> dict[tuple[str, str], bytes]:\n    \"\"\"Build every fixture model once per release, as serialized bytes.\n\n    Classes use it as ``setup_cache = staticmethod(model_cache)``. asv keys the cache by this\n    function's module and line, so all suites share one build. ``setup`` then calls\n    ``Model.deserialize``, which gives each sample a fresh model in milliseconds.\n    \"\"\"\n    return {(name, size): build(name, size).serialize() for name in ALL_MODELS for size in SIZES}",
+        "min_run_count": 2,
+        "name": "bench_serialize.Parts.time_deserialize",
+        "number": 0,
+        "param_names": [
+            "part",
+            "model"
+        ],
+        "params": [
+            [
+                "'environment'",
+                "'expression'",
+                "'constraints'",
+                "'solution'",
+                "'record'"
+            ],
+            [
+                "'graph_coloring'",
+                "'portfolio'"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "_models:90",
+        "setup_cache_timeout": 120,
+        "type": "time",
+        "unit": "seconds",
+        "version": "648eb1babaa2adf029491eb9de175c458dfdeb885614e8ce2145769eb822fc2c",
+        "warmup_time": -1
+    },
+    "bench_serialize.Parts.time_serialize": {
+        "code": "class Parts:\n    def time_serialize(self, _cache: dict, _part: str, _model: str) -> None:\n        \"\"\"Part to bytes.\"\"\"\n        self.obj.serialize()\n\n    def setup(self, cache: dict, part: str, model: str) -> None:\n        \"\"\"Get the part and encode it once for the decode benchmark.\"\"\"\n        get, decoder, with_env = _PARTS[part]\n        self.decode = require(decoder)\n        loaded = lm.Model.deserialize(cache[model, \"large\"])\n        self.obj = get(loaded)\n        data = self.obj.serialize()\n        self.args = (data, loaded.environment) if with_env else (data,)\n\ndef model_cache() -> dict[tuple[str, str], bytes]:\n    \"\"\"Build every fixture model once per release, as serialized bytes.\n\n    Classes use it as ``setup_cache = staticmethod(model_cache)``. asv keys the cache by this\n    function's module and line, so all suites share one build. ``setup`` then calls\n    ``Model.deserialize``, which gives each sample a fresh model in milliseconds.\n    \"\"\"\n    return {(name, size): build(name, size).serialize() for name in ALL_MODELS for size in SIZES}",
+        "min_run_count": 2,
+        "name": "bench_serialize.Parts.time_serialize",
+        "number": 0,
+        "param_names": [
+            "part",
+            "model"
+        ],
+        "params": [
+            [
+                "'environment'",
+                "'expression'",
+                "'constraints'",
+                "'solution'",
+                "'record'"
+            ],
+            [
+                "'graph_coloring'",
+                "'portfolio'"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "_models:90",
+        "setup_cache_timeout": 120,
+        "type": "time",
+        "unit": "seconds",
+        "version": "fc0bf133f065dcbcfb54d1fea81aa8c7ece4023901826ac4ce8282c0febe6fa5",
+        "warmup_time": -1
+    },
+    "bench_solution.Solutions.time_evaluate": {
+        "code": "class Solutions:\n    def time_evaluate(self, _cache: dict, _model: str) -> None:\n        \"\"\"Evaluate objective and constraints for every sample.\"\"\"\n        self.model.evaluate(self.solution)\n\n    def setup(self, cache: dict, model: str) -> None:\n        \"\"\"Load the model and draw the samples for the evaluate benchmark.\"\"\"\n        self.model = lm.Model.deserialize(cache[model, \"large\"])\n        self.solution = lm.Solution.from_random(_SAMPLES, seed=0, model=self.model)\n\ndef model_cache() -> dict[tuple[str, str], bytes]:\n    \"\"\"Build every fixture model once per release, as serialized bytes.\n\n    Classes use it as ``setup_cache = staticmethod(model_cache)``. asv keys the cache by this\n    function's module and line, so all suites share one build. ``setup`` then calls\n    ``Model.deserialize``, which gives each sample a fresh model in milliseconds.\n    \"\"\"\n    return {(name, size): build(name, size).serialize() for name in ALL_MODELS for size in SIZES}",
+        "min_run_count": 2,
+        "name": "bench_solution.Solutions.time_evaluate",
+        "number": 0,
+        "param_names": [
+            "model"
+        ],
+        "params": [
+            [
+                "'knapsack'",
+                "'set_cover'",
+                "'graph_coloring'",
+                "'portfolio'",
+                "'qap'",
+                "'labs'",
+                "'sat3'"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "_models:90",
+        "setup_cache_timeout": 120,
+        "timeout": 600,
+        "type": "time",
+        "unit": "seconds",
+        "version": "225961072f212876301c1d9246799b2d9f7f334ad9f4d6198bc6cc86c3ee7ce3",
+        "warmup_time": -1
+    },
+    "bench_solution.Solutions.time_from_random": {
+        "code": "class Solutions:\n    def time_from_random(self, _cache: dict, _model: str) -> None:\n        \"\"\"Draw random samples.\"\"\"\n        lm.Solution.from_random(_SAMPLES, seed=0, model=self.model)\n\n    def setup(self, cache: dict, model: str) -> None:\n        \"\"\"Load the model and draw the samples for the evaluate benchmark.\"\"\"\n        self.model = lm.Model.deserialize(cache[model, \"large\"])\n        self.solution = lm.Solution.from_random(_SAMPLES, seed=0, model=self.model)\n\ndef model_cache() -> dict[tuple[str, str], bytes]:\n    \"\"\"Build every fixture model once per release, as serialized bytes.\n\n    Classes use it as ``setup_cache = staticmethod(model_cache)``. asv keys the cache by this\n    function's module and line, so all suites share one build. ``setup`` then calls\n    ``Model.deserialize``, which gives each sample a fresh model in milliseconds.\n    \"\"\"\n    return {(name, size): build(name, size).serialize() for name in ALL_MODELS for size in SIZES}",
+        "min_run_count": 2,
+        "name": "bench_solution.Solutions.time_from_random",
+        "number": 0,
+        "param_names": [
+            "model"
+        ],
+        "params": [
+            [
+                "'knapsack'",
+                "'set_cover'",
+                "'graph_coloring'",
+                "'portfolio'",
+                "'qap'",
+                "'labs'",
+                "'sat3'"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "_models:90",
+        "setup_cache_timeout": 120,
+        "timeout": 600,
+        "type": "time",
+        "unit": "seconds",
+        "version": "c6902283b34ab6cf977289e749ca8bd801c97b74ae3eea06e862749d9d4bb8cb",
+        "warmup_time": -1
+    },
+    "bench_transform.Passes.time_pass": {
+        "code": "class Passes:\n    def time_pass(self, _cache: dict, _case: str, _model: str) -> None:\n        \"\"\"Run the pass.\"\"\"\n        self.manager.run(self.model)\n\n    def setup(self, cache: dict, case: str, model: str) -> None:\n        \"\"\"Load the model, run the preparing passes and create the pass manager.\"\"\"\n        if model in HIGHER_ORDER and case not in (\"binary_spin\", \"change_sense\"):\n            msg = f\"{model} has no constraints and no integers, so {case} has nothing to do\"\n            raise NotImplementedError(msg)\n        if case == \"eq_to_penalty\":\n            skip_dense_penalty(model, \"large\")\n        loaded = lm.Model.deserialize(cache[model, \"large\"])\n        prepare, passes = _CASES[case](loaded)\n        self.model = run_passes(loaded, prepare) if prepare else loaded\n        self.manager = require(\"luna_model.transformation.PassManager\")(passes)\n\ndef model_cache() -> dict[tuple[str, str], bytes]:\n    \"\"\"Build every fixture model once per release, as serialized bytes.\n\n    Classes use it as ``setup_cache = staticmethod(model_cache)``. asv keys the cache by this\n    function's module and line, so all suites share one build. ``setup`` then calls\n    ``Model.deserialize``, which gives each sample a fresh model in milliseconds.\n    \"\"\"\n    return {(name, size): build(name, size).serialize() for name in ALL_MODELS for size in SIZES}",
+        "min_run_count": 2,
+        "name": "bench_transform.Passes.time_pass",
+        "number": 0,
+        "param_names": [
+            "case",
+            "model"
+        ],
+        "params": [
+            [
+                "'binary_spin'",
+                "'change_sense'",
+                "'ge_to_le'",
+                "'integer_to_binary'",
+                "'le_to_eq'",
+                "'reduce_inverted_binary'",
+                "'eq_to_penalty'"
+            ],
+            [
+                "'knapsack'",
+                "'set_cover'",
+                "'graph_coloring'",
+                "'portfolio'",
+                "'qap'",
+                "'labs'",
+                "'sat3'"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "_models:90",
+        "setup_cache_timeout": 120,
+        "timeout": 600,
+        "type": "time",
+        "unit": "seconds",
+        "version": "486388e71bc1eb8b04d50b99e789aecc57b70a035ab205aea5f251cc4c28dafa",
+        "warmup_time": -1
+    },
+    "bench_transform.Pipeline.time_full_pipeline": {
+        "code": "class Pipeline:\n    def time_full_pipeline(self, _cache: dict, _model: str, _size: str) -> None:\n        \"\"\"Run all passes.\"\"\"\n        self.manager.run(self.model)\n\n    def setup(self, cache: dict, model: str, size: str) -> None:\n        \"\"\"Load the model and create the pass manager.\"\"\"\n        skip_dense_penalty(model, size)\n        self.model = lm.Model.deserialize(cache[model, size])\n        self.manager = require(\"luna_model.transformation.PassManager\")(unconstrained_binary_passes(self.model))\n\ndef model_cache() -> dict[tuple[str, str], bytes]:\n    \"\"\"Build every fixture model once per release, as serialized bytes.\n\n    Classes use it as ``setup_cache = staticmethod(model_cache)``. asv keys the cache by this\n    function's module and line, so all suites share one build. ``setup`` then calls\n    ``Model.deserialize``, which gives each sample a fresh model in milliseconds.\n    \"\"\"\n    return {(name, size): build(name, size).serialize() for name in ALL_MODELS for size in SIZES}",
+        "min_run_count": 2,
+        "name": "bench_transform.Pipeline.time_full_pipeline",
+        "number": 0,
+        "param_names": [
+            "model",
+            "size"
+        ],
+        "params": [
+            [
+                "'knapsack'",
+                "'set_cover'",
+                "'graph_coloring'",
+                "'portfolio'",
+                "'qap'"
+            ],
+            [
+                "'small'",
+                "'large'"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "_models:90",
+        "setup_cache_timeout": 120,
+        "timeout": 300,
+        "type": "time",
+        "unit": "seconds",
+        "version": "4c991816bb23285a089775008b096f8c6c59540190e33d683f7f3172de5aee72",
+        "warmup_time": -1
+    },
+    "bench_translate.Qubo.time_decode": {
+        "code": "class Qubo:\n    def time_decode(self, _cache: dict, _model: str, _size: str) -> None:\n        \"\"\"QUBO matrix to model.\"\"\"\n        q = self.qubo\n        self.translator.to_lm(\n            q.matrix, offset=q.offset, variable_names=list(q.variable_names), name=q.name, vtype=q.vtype\n        )\n\n    def setup(self, cache: dict, model: str, size: str) -> None:\n        \"\"\"Transform the model and encode it once for the decode benchmark.\"\"\"\n        skip_dense_penalty(model, size)\n        self.translator = require(\"luna_model.translator.QuboTranslator\")\n        loaded = lm.Model.deserialize(cache[model, size])\n        self.model = run_passes(loaded, unconstrained_binary_passes(loaded))\n        if self.model.num_variables > _MAX_QUBO_VARIABLES:\n            msg = f\"{model}/{size}: {self.model.num_variables} variables give a dense matrix that is too large\"\n            raise NotImplementedError(msg)\n        self.qubo = self.translator.from_lm(self.model)\n\ndef model_cache() -> dict[tuple[str, str], bytes]:\n    \"\"\"Build every fixture model once per release, as serialized bytes.\n\n    Classes use it as ``setup_cache = staticmethod(model_cache)``. asv keys the cache by this\n    function's module and line, so all suites share one build. ``setup`` then calls\n    ``Model.deserialize``, which gives each sample a fresh model in milliseconds.\n    \"\"\"\n    return {(name, size): build(name, size).serialize() for name in ALL_MODELS for size in SIZES}",
+        "min_run_count": 2,
+        "name": "bench_translate.Qubo.time_decode",
+        "number": 0,
+        "param_names": [
+            "model",
+            "size"
+        ],
+        "params": [
+            [
+                "'knapsack'",
+                "'set_cover'",
+                "'graph_coloring'",
+                "'portfolio'",
+                "'qap'"
+            ],
+            [
+                "'small'",
+                "'large'"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "_models:90",
+        "setup_cache_timeout": 120,
+        "type": "time",
+        "unit": "seconds",
+        "version": "89080b9e5771fd60ffde2f8eba111fe20bd3a9bf7c8003154c7eadc4311059a5",
+        "warmup_time": -1
+    },
+    "bench_translate.Qubo.time_encode": {
+        "code": "class Qubo:\n    def time_encode(self, _cache: dict, _model: str, _size: str) -> None:\n        \"\"\"Model to QUBO matrix.\"\"\"\n        self.translator.from_lm(self.model)\n\n    def setup(self, cache: dict, model: str, size: str) -> None:\n        \"\"\"Transform the model and encode it once for the decode benchmark.\"\"\"\n        skip_dense_penalty(model, size)\n        self.translator = require(\"luna_model.translator.QuboTranslator\")\n        loaded = lm.Model.deserialize(cache[model, size])\n        self.model = run_passes(loaded, unconstrained_binary_passes(loaded))\n        if self.model.num_variables > _MAX_QUBO_VARIABLES:\n            msg = f\"{model}/{size}: {self.model.num_variables} variables give a dense matrix that is too large\"\n            raise NotImplementedError(msg)\n        self.qubo = self.translator.from_lm(self.model)\n\ndef model_cache() -> dict[tuple[str, str], bytes]:\n    \"\"\"Build every fixture model once per release, as serialized bytes.\n\n    Classes use it as ``setup_cache = staticmethod(model_cache)``. asv keys the cache by this\n    function's module and line, so all suites share one build. ``setup`` then calls\n    ``Model.deserialize``, which gives each sample a fresh model in milliseconds.\n    \"\"\"\n    return {(name, size): build(name, size).serialize() for name in ALL_MODELS for size in SIZES}",
+        "min_run_count": 2,
+        "name": "bench_translate.Qubo.time_encode",
+        "number": 0,
+        "param_names": [
+            "model",
+            "size"
+        ],
+        "params": [
+            [
+                "'knapsack'",
+                "'set_cover'",
+                "'graph_coloring'",
+                "'portfolio'",
+                "'qap'"
+            ],
+            [
+                "'small'",
+                "'large'"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "_models:90",
+        "setup_cache_timeout": 120,
+        "type": "time",
+        "unit": "seconds",
+        "version": "a607f7b3350a5821dba12a113c5b016e053ec5e8e9c728b352283245d4e72808",
+        "warmup_time": -1
+    },
+    "bench_translate.Text.time_decode": {
+        "code": "class Text:\n    def time_decode(self, _cache: dict, _fmt: str, _model: str, _size: str) -> None:\n        \"\"\"Text to model.\"\"\"\n        self.translator.to_lm(self.text)\n\n    def setup(self, cache: dict, fmt: str, model: str, size: str) -> None:\n        \"\"\"Load the model and encode it once for the decode benchmark.\"\"\"\n        self.translator = require(f\"luna_model.translator.{fmt.capitalize()}Translator\")\n        self.model = lm.Model.deserialize(cache[model, size])\n        self.text = self.translator.from_lm(self.model)\n\ndef model_cache() -> dict[tuple[str, str], bytes]:\n    \"\"\"Build every fixture model once per release, as serialized bytes.\n\n    Classes use it as ``setup_cache = staticmethod(model_cache)``. asv keys the cache by this\n    function's module and line, so all suites share one build. ``setup`` then calls\n    ``Model.deserialize``, which gives each sample a fresh model in milliseconds.\n    \"\"\"\n    return {(name, size): build(name, size).serialize() for name in ALL_MODELS for size in SIZES}",
+        "min_run_count": 2,
+        "name": "bench_translate.Text.time_decode",
+        "number": 0,
+        "param_names": [
+            "format",
+            "model",
+            "size"
+        ],
+        "params": [
+            [
+                "'lp'",
+                "'mps'"
+            ],
+            [
+                "'knapsack'",
+                "'set_cover'",
+                "'graph_coloring'",
+                "'portfolio'",
+                "'qap'"
+            ],
+            [
+                "'small'",
+                "'large'"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "_models:90",
+        "setup_cache_timeout": 120,
+        "type": "time",
+        "unit": "seconds",
+        "version": "9de003f84a9b09cca3f52230d077fcd447cce9e608e0765ecd9427445c629229",
+        "warmup_time": -1
+    },
+    "bench_translate.Text.time_encode": {
+        "code": "class Text:\n    def time_encode(self, _cache: dict, _fmt: str, _model: str, _size: str) -> None:\n        \"\"\"Model to text.\"\"\"\n        self.translator.from_lm(self.model)\n\n    def setup(self, cache: dict, fmt: str, model: str, size: str) -> None:\n        \"\"\"Load the model and encode it once for the decode benchmark.\"\"\"\n        self.translator = require(f\"luna_model.translator.{fmt.capitalize()}Translator\")\n        self.model = lm.Model.deserialize(cache[model, size])\n        self.text = self.translator.from_lm(self.model)\n\ndef model_cache() -> dict[tuple[str, str], bytes]:\n    \"\"\"Build every fixture model once per release, as serialized bytes.\n\n    Classes use it as ``setup_cache = staticmethod(model_cache)``. asv keys the cache by this\n    function's module and line, so all suites share one build. ``setup`` then calls\n    ``Model.deserialize``, which gives each sample a fresh model in milliseconds.\n    \"\"\"\n    return {(name, size): build(name, size).serialize() for name in ALL_MODELS for size in SIZES}",
+        "min_run_count": 2,
+        "name": "bench_translate.Text.time_encode",
+        "number": 0,
+        "param_names": [
+            "format",
+            "model",
+            "size"
+        ],
+        "params": [
+            [
+                "'lp'",
+                "'mps'"
+            ],
+            [
+                "'knapsack'",
+                "'set_cover'",
+                "'graph_coloring'",
+                "'portfolio'",
+                "'qap'"
+            ],
+            [
+                "'small'",
+                "'large'"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "setup_cache_key": "_models:90",
+        "setup_cache_timeout": 120,
+        "type": "time",
+        "unit": "seconds",
+        "version": "9e7c9e5f6e99c904d8cf0d6f32a1ce9b3f6d0966023aa3ff469b889d7592e69c",
+        "warmup_time": -1
+    },
+    "version": 2
+}
