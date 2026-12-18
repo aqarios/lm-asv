@@ -10,12 +10,12 @@ workflow that publishes the site.
 
 ## How it works
 
-1. Every night, `run.sh` updates a clone of luna-model and gives asv every release tag that is on
-   PyPI. `install-release.sh` installs the released wheel from PyPI, so nothing is built. It
-   refuses commits without a release tag. Furthermore, asv runs only the benchmarks that have no
-   result for a release yet. Consequently, a run measures new releases and new or changed
-   benchmarks, and skips everything else.
-2. If asv wrote new results, `run.sh` commits them and pushes them to `main`.
+1. Every night, `run.sh` updates a clone of luna-model and gives asv the release tags that are on
+   PyPI, one at a time and newest first. `install-release.sh` installs the released wheel from
+   PyPI, so nothing is built. It refuses commits without a release tag. Furthermore, asv runs only
+   the benchmarks that have no result for a release yet. Consequently, a run measures new releases
+   and new or changed benchmarks, and skips everything else.
+2. After each release with new results, `run.sh` commits them and pushes them to `main`.
 3. The push starts `.github/workflows/pages.yml`, which runs `asv publish` and deploys the site.
 
 A benchmark shows "n/a" for releases that do not have the API it uses. Its graph starts at the
