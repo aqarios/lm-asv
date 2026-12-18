@@ -1,5 +1,7 @@
 # lm-asv
 
+**Benchmark results: [aqarios.github.io/lm-asv](https://aqarios.github.io/lm-asv/)**
+
 Benchmark results of [luna-model](https://github.com/aqarios/luna-model), measured with
 [airspeed velocity](https://asv.readthedocs.io) (asv) on a dedicated benchmark machine and
 published as a GitHub Pages site.
@@ -16,7 +18,8 @@ workflow that publishes the site.
    the benchmarks that have no result for a release yet. Consequently, a run measures new releases
    and new or changed benchmarks, and skips everything else.
 2. After each release with new results, `run.sh` commits them and pushes them to `main`.
-3. The push starts `.github/workflows/pages.yml`, which runs `asv publish` and deploys the site.
+3. The push starts `.github/workflows/pages.yml`, which runs `asv publish` and deploys the
+   [site](https://aqarios.github.io/lm-asv/).
 
 A benchmark shows "n/a" for releases that do not have the API it uses. Its graph starts at the
 first release that has the API.
